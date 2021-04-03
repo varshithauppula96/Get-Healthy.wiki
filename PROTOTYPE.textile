@@ -1,3 +1,57 @@
-We used EDAMAM FOOD RECIPE API to get the details of food items that match the search criteria. The API will fetch the related food items and then when we click on a record, it further goes and fetches details about that particular food item. The details include the food item name, meal-type, diet type, calories of that food item, how to make it, what ingredients are needed, and most importantly about the type of nutrients present(Vitamins, Fats, Sugars, Fibre, Protein, Cholesterol, etc). These details are very important as users tend to be on a strict diet and they want to know how much are they consuming and how much they are to be consumed. 
+API specs
+An example of querying the 3rd party api is-
+https://api.edamam.com/search?q=chicken&app_id=3a97f0d0&app_key=3a458b2fd268ece413a2f798bdea4b71
 
-Click on the Know More button of the Recipe(Clipboard icon) on the home page. You'll be directed to the search page. Here, give any food item you like. For example, search for "Chicken". You'll get Chicken Stew, Chicken Biryani, etc....food item names with Chicken in it. Then, click on any food item, you'll be directed to the details page of the food item. On that page, the details about the food item will displayed which are retrieved from the API
+NOTES:
+The recipe to be searched has to be passed as a query parameter. In the above example, chicken is queried - q=chicken
+This api requires an api id and key. In the above example, api id and key are app_id=3a97f0d0 and app_key=3a458b2fd268ece413a2f798bdea4b71
+
+Steps for an end user to search for a recipe -
+Navigate to the 4 buttons under the text “Here’s how we work” on the home page - https://gethealthy123.herokuapp.com/home
+Click on the 4th button, this button is for searching recipes.
+Click on “Know More” to navigate to the search page
+
+Query- Assuming we queried for a chicken recipe (q=chicken), then the api return the following json object
+{
+"q":"chicken",
+"from":0,
+"to":10,
+"more":true,
+"count":7000,
+"hits":[...]
+}
+
+The main data is in the “hits” section. 
+
+Search page - Upon querying chicken, the list of json objects under the hits section are parsed and displayed as a list in the search page- https://gethealthy123.herokuapp.com/search/chicken
+
+“hits” is a list of json objects of the following structure-
+“hits”: 
+[ 
+{“recipe”: {...}
+ “bookmarked: false
+ “bought”: false
+},
+{...},
+{...},
+...
+]
+
+The “recipe” json object contains the main data of a recipe and has the following structure-
+“Recipe” :
+{
+“uri”:“http://www.edamam.com/ontologies/edamam.owl#recipe_b79327d05b8e5b838ad6cfd9576b30b6”
+“label”:"Chicken Vesuvio"
+“image”:“https://www.edamam.com/web-img/e42/e42f9119813e890af34c259785ae1cfb.jpg”
+“dietLabels”: [“Low-Carb”]
+“mealType”:["lunch/dinner"]
+“dishType”:"main course"
+“healthLabels”:[...]
+“ingredientLines”:[...]
+“ingredients”:[...]
+“calories”:4228.043058200812
+...
+}
+
+Details Screen- The above mentioned are the details that the recipe object contains and these details are displayed in the Details Screen page - https://gethealthy123.herokuapp.com/details/b79327d05b8e5b838ad6cfd9576b30b6
+
